@@ -36,9 +36,10 @@ landing-page/
 ├── css/
 │   └── styles.css                 # All styling and animation
 ├── js/
-│   └── main.js                    # Nav toggle, scroll reveal, ember particles
+│   └── main.js                    # Nav toggle (Escape closes), ember particles, scene pause
 ├── assets/
 │   ├── Gabriel_Tarapues_CV.pdf    # Linked from the "Download CV" button
+│   ├── fonts/                     # Self-hosted Pirata One + IBM Plex Sans (OFL, Latin subset)
 │   └── images/
 │       └── profile.jpg            # Hero portrait
 ├── .gitignore
@@ -169,8 +170,8 @@ tilt and scale on hover.
 ### Profile photo
 
 On hover the portrait fades to 7% opacity, so you look straight through it to the
-background scene. The frame keeps a thin cyan inner edge and a soft glow, which
-makes it read as glass rather than as a failed image load.
+background scene. The frame's border turns a faint cyan at the same time, so the
+empty frame reads as glass rather than as a failed image load.
 
 ### Experience timeline
 
@@ -203,10 +204,29 @@ child rendered with no legs at all.
 - `@media (prefers-reduced-motion: reduce)` disables the walking skeletons, the
   pulsing glow, the drifting fog, the ember particles, and all hover transitions.
   The scene still renders — it just holds still.
-- Content sits on translucent panels with a backdrop blur so text keeps its
-  contrast against the animated scene behind it.
-- `lang="en"` on `<html>` enables correct hyphenation in the justified About text.
-- The mobile nav toggle maintains `aria-expanded`.
+- Everything below the hero sits on one near-opaque reading sheet, so body text
+  keeps its contrast against the animated scene behind it. The hero alone shows
+  the scene at full strength.
+- A skip link is the first tab stop, and every link and button has an instant
+  `:focus-visible` ring.
+- The mobile nav toggle maintains `aria-expanded` and `aria-controls`, has a 44px
+  tap target, and closes on Escape.
+- The hero's entrance is pure CSS, so no content depends on JavaScript to appear.
+- The scene pauses (CSS animations and the ember canvas) whenever the hero is out of
+  view or the tab is hidden. A **Still the abyss** button in the footer stops it for
+  good and remembers the choice in `localStorage` (WCAG 2.2.2, Pause, Stop, Hide).
+- Hover-only effects (the ghost portrait, card lift, skeleton lift) are limited to
+  real pointers with `@media (hover: hover) and (pointer: fine)`, so a tap on a phone
+  never leaves the portrait faded out.
+
+## Typography and tokens
+
+- **Pirata One** (blackletter) for the name, the wordmark and section titles: the
+  album-cover voice. **IBM Plex Sans** for everything else. Both are self-hosted
+  from `assets/fonts/` and preloaded.
+- Every colour lives in a token at `:root`; translucent variants are made with
+  `color-mix()` from those tokens, never written as raw `rgba()`.
+- Spacing follows a 4px scale (`--s-1` … `--s-10`).
 
 ---
 
