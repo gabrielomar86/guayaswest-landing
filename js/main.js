@@ -3,35 +3,31 @@ document.getElementById("year").textContent = new Date().getFullYear();
 const navToggle = document.getElementById("nav-toggle");
 const nav = document.getElementById("nav");
 
+function setMenu(open) {
+  nav.classList.toggle("is-open", open);
+  navToggle.setAttribute("aria-expanded", String(open));
+}
+
 navToggle.addEventListener("click", () => {
-  const isOpen = nav.classList.toggle("is-open");
-  navToggle.setAttribute("aria-expanded", String(isOpen));
+  setMenu(!nav.classList.contains("is-open"));
 });
 
 nav.querySelectorAll("a").forEach((link) => {
-  link.addEventListener("click", () => {
-    nav.classList.remove("is-open");
-    navToggle.setAttribute("aria-expanded", "false");
-  });
+  link.addEventListener("click", () => setMenu(false));
 });
 
-const revealEls = document.querySelectorAll(".reveal");
-const observer = new IntersectionObserver(
-  (entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("is-visible");
-        observer.unobserve(entry.target);
-      }
-    });
-  },
-  { threshold: 0.15 }
-);
-
-revealEls.forEach((el) => observer.observe(el));
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && nav.classList.contains("is-open")) {
+    setMenu(false);
+    navToggle.focus();
+  }
+});
 
 const embers = document.querySelector(".scene-embers");
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+let startEmbers = () => {};
+let stopEmbers = () => {};
 
 if (embers && !prefersReducedMotion) {
   const ctx = embers.getContext("2d");
@@ -110,11 +106,56 @@ if (embers && !prefersReducedMotion) {
   }
 
   resize();
-  start();
-
   window.addEventListener("resize", resize);
-  document.addEventListener("visibilitychange", () => {
-    if (document.hidden) stop();
-    else start();
+  startEmbers = start;
+  stopEmbers = stop;
+}
+
+// ---- Scene control: the abyss rests when nobody can see it, or when asked to ----
+
+const scene = document.querySelector(".scene");
+const hero = document.querySelector(".hero");
+const sceneToggle = document.getElementById("scene-toggle");
+const STILL_KEY = "guayaswest:scene-still";
+
+let heroInView = true;
+let stilledByVisitor = false;
+
+try {
+  stilledByVisitor = localStorage.getItem(STILL_KEY) === "1";
+} catch (_) {
+  // storage unavailable: the choice just isn't remembered
+}
+
+function updateScene() {
+  if (!scene) return;
+  const running = heroInView && !stilledByVisitor && !document.hidden;
+  scene.classList.toggle("is-resting", !running);
+  if (running) startEmbers();
+  else stopEmbers();
+}
+
+if (scene && hero) {
+  new IntersectionObserver(([entry]) => {
+    heroInView = entry.isIntersecting;
+    updateScene();
+  }).observe(hero);
+
+  document.addEventListener("visibilitychange", updateScene);
+}
+
+if (sceneToggle && scene && !prefersReducedMotion) {
+  sceneToggle.hidden = false;
+  sceneToggle.setAttribute("aria-pressed", String(stilledByVisitor));
+
+  sceneToggle.addEventListener("click", () => {
+    stilledByVisitor = !stilledByVisitor;
+    sceneToggle.setAttribute("aria-pressed", String(stilledByVisitor));
+    try {
+      localStorage.setItem(STILL_KEY, stilledByVisitor ? "1" : "0");
+    } catch (_) {}
+    updateScene();
   });
 }
+
+updateScene();
