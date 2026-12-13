@@ -1263,6 +1263,10 @@ li {
 }
 
 @media (max-width: 960px) {
+  .nav {
+    gap: var(--s-4);
+  }
+
   .section-grid {
     grid-template-columns: minmax(0, 1fr);
     gap: var(--s-6);
