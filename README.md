@@ -3,7 +3,7 @@
 A single-page personal site for **Gabriel Tarapues** (Guayaswest), Senior Software
 Engineer — C#/.NET, Azure, Blazor, Low-Code.
 
-The page presents the CV content (summary, skills, experience, independent project, education, contact)
+The page presents the CV content (summary, skills, experience, independent projects, education, contact)
 over an animated "souls walking toward the abyss" background scene, styled after
 heavy-metal album art.
 
@@ -163,7 +163,7 @@ Nav links use a lighter version — an underline that appears and drips.
 ### Nav icons
 
 Six inline SVG icons referenced with `<use>`: skull (About), electric guitar
-(Skills), crossbones (Experience), tooth (Project, the dental SaaS), pentagram (Education), guitar pick (Contact).
+(Skills), crossbones (Experience), tooth (Projects, after the dental SaaS), pentagram (Education), guitar pick (Contact).
 They use `fill: currentColor`, so they follow the link's text color, and they
 tilt and scale on hover.
 

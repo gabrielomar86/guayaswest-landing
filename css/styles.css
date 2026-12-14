@@ -1040,6 +1040,13 @@ li {
   font-weight: 600;
 }
 
+/* Projects */
+.project + .project {
+  margin-top: var(--s-6);
+  padding-top: var(--s-6);
+  border-top: 1px solid var(--border);
+}
+
 /* Education */
 .edu-list {
   list-style: none;
