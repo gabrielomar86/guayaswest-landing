@@ -3,7 +3,7 @@
 A single-page personal site for **Gabriel Tarapues** (Guayaswest), Senior Software
 Engineer — C#/.NET, Azure, Blazor, Low-Code.
 
-The page presents the CV content (summary, skills, experience, education, contact)
+The page presents the CV content (summary, skills, experience, independent projects, education, contact)
 over an animated "souls walking toward the abyss" background scene, styled after
 heavy-metal album art.
 
@@ -162,8 +162,8 @@ Nav links use a lighter version — an underline that appears and drips.
 
 ### Nav icons
 
-Five inline SVG icons referenced with `<use>`: skull (About), electric guitar
-(Skills), crossbones (Experience), pentagram (Education), guitar pick (Contact).
+Six inline SVG icons referenced with `<use>`: skull (About), electric guitar
+(Skills), crossbones (Experience), tooth (Projects, after the dental SaaS), pentagram (Education), guitar pick (Contact).
 They use `fill: currentColor`, so they follow the link's text color, and they
 tilt and scale on hover.
 
@@ -255,8 +255,8 @@ All copy lives directly in `index.html` — there is no CMS or data file.
 
 - **Text**: edit the relevant `<section>`.
 - **Photo**: replace `assets/images/profile.jpg` (square images work best).
-- **CV**: replace `assets/Gabriel_Tarapues_CV.pdf`, keeping the filename, or update
-  the `href` on the Download CV button.
+- **CV**: replace `assets/Gabriel_Tarapues_CV.pdf`, keeping the filename. Then update the
+  file size written next to the download link at the end of the Experience section.
 - **Colors**: the palette is defined as custom properties in `:root` at the top of
   `css/styles.css`. Changing `--accent` and `--accent-2` re-themes the accents,
   the glow, and the guitars in one place.

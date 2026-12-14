@@ -1040,6 +1040,13 @@ li {
   font-weight: 600;
 }
 
+/* Projects */
+.project + .project {
+  margin-top: var(--s-6);
+  padding-top: var(--s-6);
+  border-top: 1px solid var(--border);
+}
+
 /* Education */
 .edu-list {
   list-style: none;
@@ -1263,6 +1270,10 @@ li {
 }
 
 @media (max-width: 960px) {
+  .nav {
+    gap: var(--s-4);
+  }
+
   .section-grid {
     grid-template-columns: minmax(0, 1fr);
     gap: var(--s-6);
